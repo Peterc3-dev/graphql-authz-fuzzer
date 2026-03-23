@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+*.egg-info/
+dist/
+build/
+*.egg
+.eggs/
+gql-authz-results/
+checkpoint.json
+results-full.json
+schema.json
+venv/
+.env
