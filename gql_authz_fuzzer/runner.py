@@ -2,7 +2,6 @@
 
 import json
 import os
-import sys
 import time
 import urllib.request
 import urllib.error
@@ -110,7 +109,7 @@ def run_probes(
     ts = datetime.now(timezone.utc).isoformat()
 
     if not quiet:
-        print(f"GraphQL Authorization Fuzzer")
+        print("GraphQL Authorization Fuzzer")
         print(f"{'=' * 50}")
         print(f"Endpoint:  {endpoint}")
         print(f"Auth:      {'Bearer token' if token else 'None'}")
@@ -129,7 +128,6 @@ def run_probes(
 
     results = list(completed.values())
     done = 0
-    total_to_do = len(probes) - len(completed)
 
     for probe in probes:
         if probe["name"] in completed:
@@ -232,7 +230,7 @@ def write_report(run_data, output_dir):
         for r in sorted(findings, key=lambda x: x["name"]):
             lines.append(f"| `{r['name']}` | {r['classification']} | {r['http_status']} | {r['elapsed_ms']}ms |")
 
-    lines.append(f"\n## Timing (top 20 slowest)\n")
+    lines.append("\n## Timing (top 20 slowest)\n")
     lines.append("| Mutation | Time | Classification |")
     lines.append("|---------|------|---------------|")
     for r in sorted(results, key=lambda x: -x["elapsed_ms"])[:20]:
